@@ -90,16 +90,17 @@ textarea{resize:vertical;min-height:70px;line-height:1.5}
 .chip input:checked:hover+span{color:#080808}
 
 .radio-grid{display:grid;gap:10px}
+.rad-option{display:grid;gap:7px}
 .rad{position:relative;cursor:pointer}
 .rad input{position:absolute;opacity:0}
 .rad>span{display:block;padding:15px 18px;border:1px solid var(--ln2);border-radius:8px;color:var(--t);transition:.2s}
 .rad input:checked+span{border-color:var(--v);background:rgba(154,205,60,.07);color:var(--w)}
 .rad>span b{color:var(--w)}
-.rad>span .sub{display:block;min-height:46px;padding:12px 14px;border:1px solid var(--ln2);border-radius:7px;font-size:.94rem;color:var(--w);margin-top:9px;background:var(--bg);cursor:text;white-space:pre-wrap}
-.rad>span .sub:empty::before{content:attr(data-placeholder);color:var(--t2);pointer-events:none}
-.rad>span .sub:focus{outline:none;border-color:var(--v);background:#0a0a0a}
+.rad>span .sub{display:block;padding:0;border:0;border-radius:0;font-size:.88rem;color:var(--t2);margin-top:2px;background:none}
 .rad input:checked+span .sub{color:var(--t)}
 .rad:hover>span{border-color:var(--v)}
+.rad-note{min-height:64px;resize:vertical}
+.rad-option:focus-within .rad>span{border-color:var(--v)}
 
 .palettes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.palettes{grid-template-columns:1fr}}
@@ -249,9 +250,9 @@ footer .frase{color:var(--v);margin-top:6px;font-size:.66rem}
       <div class="field">
         <label class="q">¿Tienen servicio a domicilio o pedidos por WhatsApp?</label>
         <div class="radio-grid">
-          <label class="rad"><input type="radio" name="q_domicilio" value="Sí, domicilio y WhatsApp"><span><b>Sí</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles de servicio a domicilio" data-note-group="domicilio" data-note-label="Sí" data-placeholder="Escribe aquí cómo manejan las entregas y pedidos"></span></span></label>
-          <label class="rad"><input type="radio" name="q_domicilio" value="Solo apartado por WhatsApp"><span><b>Solo apartado</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles de apartados por WhatsApp" data-note-group="domicilio" data-note-label="Solo apartado" data-placeholder="Escribe aquí cómo funcionan los apartados"></span></span></label>
-          <label class="rad"><input type="radio" name="q_domicilio" value="Solo en tienda"><span><b>No, solo en tienda</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles de venta en tienda" data-note-group="domicilio" data-note-label="Solo en tienda" data-placeholder="Escribe aquí cualquier detalle de la venta en tienda"></span></span></label>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_domicilio" value="Sí, domicilio y WhatsApp"><span><b>Sí</b><span class="sub">Hacemos entregas y tomamos pedidos por WhatsApp</span></span></label><textarea class="rad-note" name="q_domicilio_si_nota" aria-label="Escribir detalles de servicio a domicilio" data-note-group="domicilio" data-note-label="Sí" placeholder="Escribe aquí cómo manejan las entregas y pedidos (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_domicilio" value="Solo apartado por WhatsApp"><span><b>Solo apartado</b><span class="sub">Apartan por WhatsApp pero pasan a recoger</span></span></label><textarea class="rad-note" name="q_domicilio_apartado_nota" aria-label="Escribir detalles de apartados por WhatsApp" data-note-group="domicilio" data-note-label="Solo apartado" placeholder="Escribe aquí cómo funcionan los apartados (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_domicilio" value="Solo en tienda"><span><b>No, solo en tienda</b><span class="sub">La venta es únicamente en el local</span></span></label><textarea class="rad-note" name="q_domicilio_tienda_nota" aria-label="Escribir detalles de venta en tienda" data-note-group="domicilio" data-note-label="Solo en tienda" placeholder="Escribe aquí cualquier detalle de la venta en tienda (opcional)"></textarea></div>
         </div>
       </div>
     </div>
@@ -289,9 +290,9 @@ footer .frase{color:var(--v);margin-top:6px;font-size:.66rem}
       <div class="field">
         <label class="q">¿Cómo quieres que suene Manena en redes? <span class="opt">el tono</span></label>
         <div class="radio-grid">
-          <label class="rad"><input type="radio" name="q_tono" value="Casual y con humor"><span><b>Casual y con humor</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles del tono casual" data-note-group="tono" data-note-label="Casual y con humor" data-placeholder="Escribe aquí ejemplos, palabras o modismos que sí usarían"></span></span></label>
-          <label class="rad"><input type="radio" name="q_tono" value="Amable y cálido"><span><b>Amable y cálido</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles del tono amable" data-note-group="tono" data-note-label="Amable y cálido" data-placeholder="Escribe aquí cómo te gustaría que sonara la marca"></span></span></label>
-          <label class="rad"><input type="radio" name="q_tono" value="Formal y respetuoso"><span><b>Formal y respetuoso</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles del tono formal" data-note-group="tono" data-note-label="Formal y respetuoso" data-placeholder="Escribe aquí cualquier indicación sobre el tono formal"></span></span></label>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_tono" value="Casual y con humor"><span><b>Casual y con humor</b><span class="sub">De tú, con chistes y modismos de Obregón. Cercano y divertido.</span></span></label><textarea class="rad-note" name="q_tono_casual_nota" aria-label="Escribir detalles del tono casual" data-note-group="tono" data-note-label="Casual y con humor" placeholder="Escribe aquí ejemplos, palabras o modismos que sí usarían (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_tono" value="Amable y cálido"><span><b>Amable y cálido</b><span class="sub">De tú, buena onda pero sin tanto relajo. Confianza de barrio.</span></span></label><textarea class="rad-note" name="q_tono_amable_nota" aria-label="Escribir detalles del tono amable" data-note-group="tono" data-note-label="Amable y cálido" placeholder="Escribe aquí cómo te gustaría que sonara la marca (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_tono" value="Formal y respetuoso"><span><b>Formal y respetuoso</b><span class="sub">De usted, más serio y tradicional.</span></span></label><textarea class="rad-note" name="q_tono_formal_nota" aria-label="Escribir detalles del tono formal" data-note-group="tono" data-note-label="Formal y respetuoso" placeholder="Escribe aquí cualquier indicación sobre el tono formal (opcional)"></textarea></div>
         </div>
       </div>
     </div>
@@ -351,18 +352,18 @@ footer .frase{color:var(--v);margin-top:6px;font-size:.66rem}
       <div class="field">
         <label class="q">¿A qué hora se ve mejor el local?</label>
         <div class="radio-grid">
-          <label class="rad"><input type="radio" name="q_hora" value="Temprano (llega la fruta)"><span><b>Temprano</b><span class="sub" contenteditable="true" role="textbox" aria-label="Horario temprano" data-note-group="hora" data-note-label="Temprano" data-placeholder="Escribe aquí la hora exacta o cualquier comentario"></span></span></label>
-          <label class="rad"><input type="radio" name="q_hora" value="Media mañana"><span><b>Media mañana</b><span class="sub" contenteditable="true" role="textbox" aria-label="Horario de media mañana" data-note-group="hora" data-note-label="Media mañana" data-placeholder="Escribe aquí la hora exacta o cualquier comentario"></span></span></label>
-          <label class="rad"><input type="radio" name="q_hora" value="Tarde"><span><b>Por la tarde</b><span class="sub" contenteditable="true" role="textbox" aria-label="Horario por la tarde" data-note-group="hora" data-note-label="Por la tarde" data-placeholder="Escribe aquí la hora exacta o cualquier comentario"></span></span></label>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_hora" value="Temprano (llega la fruta)"><span><b>Temprano</b><span class="sub">Cuando llega la fruta fresca, como 7-9am</span></span></label><textarea class="rad-note" name="q_hora_temprano_nota" aria-label="Escribir horario temprano" data-note-group="hora" data-note-label="Temprano" placeholder="Escribe aquí la hora exacta o cualquier comentario (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_hora" value="Media mañana"><span><b>Media mañana</b><span class="sub">Ya acomodado y con clientes, 10am-12pm</span></span></label><textarea class="rad-note" name="q_hora_media_nota" aria-label="Escribir horario de media mañana" data-note-group="hora" data-note-label="Media mañana" placeholder="Escribe aquí la hora exacta o cualquier comentario (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_hora" value="Tarde"><span><b>Por la tarde</b><span class="sub">Después de comida</span></span></label><textarea class="rad-note" name="q_hora_tarde_nota" aria-label="Escribir horario por la tarde" data-note-group="hora" data-note-label="Por la tarde" placeholder="Escribe aquí la hora exacta o cualquier comentario (opcional)"></textarea></div>
         </div>
       </div>
       <div class="field">
         <label class="q">¿Quién puede salir en cámara?</label>
         <div class="radio-grid">
-          <label class="rad"><input type="radio" name="q_camara" value="El dueño/encargado"><span><b>El dueño o encargado</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles del dueño o encargado en cámara" data-note-group="camara" data-note-label="Dueño o encargado" data-placeholder="Escribe aquí el nombre y cualquier comentario"></span></span></label>
-          <label class="rad"><input type="radio" name="q_camara" value="Alguien del equipo con carisma"><span><b>Alguien del equipo</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles del equipo en cámara" data-note-group="camara" data-note-label="Alguien del equipo" data-placeholder="Escribe aquí quién podría salir y por qué"></span></span></label>
-          <label class="rad"><input type="radio" name="q_camara" value="Solo producto, sin personas"><span><b>Solo el producto</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles de grabar solo producto" data-note-group="camara" data-note-label="Solo producto" data-placeholder="Escribe aquí qué productos prefieren mostrar"></span></span></label>
-          <label class="rad"><input type="radio" name="q_camara" value="Lo vemos ese día"><span><b>Lo vemos ese día</b><span class="sub" contenteditable="true" role="textbox" aria-label="Detalles por definir el día de grabación" data-note-group="camara" data-note-label="Por definir" data-placeholder="Escribe aquí cualquier comentario para decidirlo después"></span></span></label>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_camara" value="El dueño/encargado"><span><b>El dueño o encargado</b><span class="sub">Da mucha confianza que salga la cara del negocio</span></span></label><textarea class="rad-note" name="q_camara_dueno_nota" aria-label="Escribir detalles del dueño o encargado en cámara" data-note-group="camara" data-note-label="Dueño o encargado" placeholder="Escribe aquí el nombre y cualquier comentario (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_camara" value="Alguien del equipo con carisma"><span><b>Alguien del equipo</b><span class="sub">Hay quien tiene chispa para la cámara</span></span></label><textarea class="rad-note" name="q_camara_equipo_nota" aria-label="Escribir detalles del equipo en cámara" data-note-group="camara" data-note-label="Alguien del equipo" placeholder="Escribe aquí quién podría salir y por qué (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_camara" value="Solo producto, sin personas"><span><b>Solo el producto</b><span class="sub">Preferimos no salir, enfocar la fruta</span></span></label><textarea class="rad-note" name="q_camara_producto_nota" aria-label="Escribir detalles de grabar solo producto" data-note-group="camara" data-note-label="Solo producto" placeholder="Escribe aquí qué productos prefieren mostrar (opcional)"></textarea></div>
+          <div class="rad-option"><label class="rad"><input type="radio" name="q_camara" value="Lo vemos ese día"><span><b>Lo vemos ese día</b><span class="sub">Decidimos cuando lleguen</span></span></label><textarea class="rad-note" name="q_camara_despues_nota" aria-label="Escribir detalles por definir el día de grabación" data-note-group="camara" data-note-label="Por definir" placeholder="Escribe aquí cualquier comentario para decidirlo después (opcional)"></textarea></div>
         </div>
       </div>
       <div class="field">
@@ -407,7 +408,7 @@ document.querySelectorAll('.sec').forEach(s=>so.observe(s));
 
 document.querySelectorAll('[data-note-group]').forEach(note=>{
   const selectOption=()=>{
-    const radio=note.closest('.rad').querySelector('input[type="radio"]');
+    const radio=note.closest('.rad-option').querySelector('input[type="radio"]');
     if(!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
   };
   note.addEventListener('focus',selectOption);
@@ -416,7 +417,7 @@ document.querySelectorAll('[data-note-group]').forEach(note=>{
 
 function val(name){const el=document.querySelector(`[name="${name}"]`);if(!el)return '—';if(el.type==='radio'){const c=document.querySelector(`[name="${name}"]:checked`);return c?c.value:'—';}return el.value.trim()||'—';}
 function multi(name){const cs=[...document.querySelectorAll(`[name="${name}"]:checked`)].map(c=>c.value);return cs.length?cs.join(', '):'—';}
-function notes(group){const ns=[...document.querySelectorAll(`[data-note-group="${group}"]`)].map(el=>{const t=el.textContent.trim();return t?`${el.dataset.noteLabel}: ${t}`:'';}).filter(Boolean);return ns.length?ns.join(' | '):'—';}
+function notes(group){const ns=[...document.querySelectorAll(`[data-note-group="${group}"]`)].map(el=>{const t=el.value.trim();return t?`${el.dataset.noteLabel}: ${t}`:'';}).filter(Boolean);return ns.length?ns.join(' | '):'—';}
 
 function buildText(){
   const L=[];
