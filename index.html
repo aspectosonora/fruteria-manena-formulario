@@ -405,6 +405,15 @@ const bar=[...document.querySelectorAll('.sb-item')];
 const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.sec;bar.forEach((b,j)=>b.classList.toggle('done',j<=i));}})},{threshold:.3});
 document.querySelectorAll('.sec').forEach(s=>so.observe(s));
 
+document.querySelectorAll('[data-note-group]').forEach(note=>{
+  const selectOption=()=>{
+    const radio=note.closest('.rad').querySelector('input[type="radio"]');
+    if(!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
+  };
+  note.addEventListener('focus',selectOption);
+  note.addEventListener('input',selectOption);
+});
+
 function val(name){const el=document.querySelector(`[name="${name}"]`);if(!el)return '—';if(el.type==='radio'){const c=document.querySelector(`[name="${name}"]:checked`);return c?c.value:'—';}return el.value.trim()||'—';}
 function multi(name){const cs=[...document.querySelectorAll(`[name="${name}"]:checked`)].map(c=>c.value);return cs.length?cs.join(', '):'—';}
 function notes(group){const ns=[...document.querySelectorAll(`[data-note-group="${group}"]`)].map(el=>{const t=el.textContent.trim();return t?`${el.dataset.noteLabel}: ${t}`:'';}).filter(Boolean);return ns.length?ns.join(' | '):'—';}
