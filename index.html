@@ -92,12 +92,13 @@ textarea{resize:vertical;min-height:70px;line-height:1.5}
 .radio-grid{display:grid;gap:10px}
 .rad{position:relative;cursor:pointer}
 .rad input{position:absolute;opacity:0}
-.rad span{display:block;padding:15px 18px;border:1px solid var(--ln2);border-radius:8px;color:var(--t);transition:.2s}
+.rad>span{display:block;padding:15px 18px;border:1px solid var(--ln2);border-radius:8px;color:var(--t);transition:.2s}
 .rad input:checked+span{border-color:var(--v);background:rgba(154,205,60,.07);color:var(--w)}
-.rad span b{color:var(--w)}
-.rad span .sub{display:block;font-size:.88rem;color:var(--t2);margin-top:2px}
+.rad>span b{color:var(--w)}
+.rad>span .sub{display:block;padding:0;border:0;border-radius:0;font-size:.88rem;color:var(--t2);margin-top:2px;background:none}
 .rad input:checked+span .sub{color:var(--t)}
-.rad:hover span{border-color:var(--v)}
+.rad:hover>span{border-color:var(--v)}
+.detail-label{display:block;margin:16px 0 7px;color:var(--t);font-size:.95rem}
 
 .palettes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.palettes{grid-template-columns:1fr}}
@@ -251,6 +252,8 @@ footer .frase{color:var(--v);margin-top:6px;font-size:.66rem}
           <label class="rad"><input type="radio" name="q_domicilio" value="Solo apartado por WhatsApp"><span><b>Solo apartado</b><span class="sub">Apartan por WhatsApp pero pasan a recoger</span></span></label>
           <label class="rad"><input type="radio" name="q_domicilio" value="Solo en tienda"><span><b>No, solo en tienda</b><span class="sub">La venta es únicamente en el local</span></span></label>
         </div>
+        <label class="detail-label" for="q_domicilio_detalle">¿Quieres aclarar algo? <span class="opt">opcional</span></label>
+        <input id="q_domicilio_detalle" type="text" name="q_domicilio_detalle" placeholder="Ej. Entregamos solo en ciertas colonias o a partir de cierto monto">
       </div>
     </div>
   </div>
@@ -291,6 +294,8 @@ footer .frase{color:var(--v);margin-top:6px;font-size:.66rem}
           <label class="rad"><input type="radio" name="q_tono" value="Amable y cálido"><span><b>Amable y cálido</b><span class="sub">De tú, buena onda pero sin tanto relajo. Confianza de barrio.</span></span></label>
           <label class="rad"><input type="radio" name="q_tono" value="Formal y respetuoso"><span><b>Formal y respetuoso</b><span class="sub">De usted, más serio y tradicional.</span></span></label>
         </div>
+        <label class="detail-label" for="q_tono_detalle">¿Cómo lo dirías tú? <span class="opt">opcional</span></label>
+        <input id="q_tono_detalle" type="text" name="q_tono_detalle" placeholder="Escribe aquí cualquier detalle sobre el tono de la marca">
       </div>
     </div>
   </div>
@@ -353,6 +358,8 @@ footer .frase{color:var(--v);margin-top:6px;font-size:.66rem}
           <label class="rad"><input type="radio" name="q_hora" value="Media mañana"><span><b>Media mañana</b><span class="sub">Ya acomodado y con clientes, 10am-12pm</span></span></label>
           <label class="rad"><input type="radio" name="q_hora" value="Tarde"><span><b>Por la tarde</b><span class="sub">Después de comida</span></span></label>
         </div>
+        <label class="detail-label" for="q_hora_detalle">Horario exacto o comentarios <span class="opt">opcional</span></label>
+        <input id="q_hora_detalle" type="text" name="q_hora_detalle" placeholder="Ej. Los martes a partir de las 8:30 am">
       </div>
       <div class="field">
         <label class="q">¿Quién puede salir en cámara?</label>
@@ -362,6 +369,8 @@ footer .frase{color:var(--v);margin-top:6px;font-size:.66rem}
           <label class="rad"><input type="radio" name="q_camara" value="Solo producto, sin personas"><span><b>Solo el producto</b><span class="sub">Preferimos no salir, enfocar la fruta</span></span></label>
           <label class="rad"><input type="radio" name="q_camara" value="Lo vemos ese día"><span><b>Lo vemos ese día</b><span class="sub">Decidimos cuando lleguen</span></span></label>
         </div>
+        <label class="detail-label" for="q_camara_detalle">Nombre o comentarios <span class="opt">opcional</span></label>
+        <input id="q_camara_detalle" type="text" name="q_camara_detalle" placeholder="Ej. Puede salir Karla, encargada del turno de mañana">
       </div>
       <div class="field">
         <label class="q">Dirección del local</label>
@@ -420,10 +429,12 @@ function buildText(){
   L.push('Quién compra: '+multi('q_cliente'));
   L.push('Por qué te prefieren: '+multi('q_porque'));
   L.push('Domicilio/pedidos: '+val('q_domicilio'));
+  L.push('Detalle de domicilio/pedidos: '+val('q_domicilio_detalle'));
   L.push('');
   L.push('3) LA MARCA');
   L.push('Paleta elegida: '+val('q_paleta'));
   L.push('Tono: '+val('q_tono'));
+  L.push('Detalle del tono: '+val('q_tono_detalle'));
   L.push('');
   L.push('4) EL CONTENIDO');
   L.push('Meta principal: '+multi('q_meta'));
@@ -434,7 +445,9 @@ function buildText(){
   L.push('5) LA GRABACIÓN');
   L.push('Días buenos: '+multi('q_dia'));
   L.push('Mejor hora: '+val('q_hora'));
+  L.push('Detalle del horario: '+val('q_hora_detalle'));
   L.push('Quién sale en cámara: '+val('q_camara'));
+  L.push('Detalle de cámara: '+val('q_camara_detalle'));
   L.push('Dirección: '+val('q_dir'));
   L.push('Extra: '+val('q_extra'));
   return L.join('\n');
